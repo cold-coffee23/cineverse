@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CINEVERSE</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+scroll-behavior:smooth;
+}
+
+:root{
+--bg:#120811;
+--card:rgba(255,255,255,.06);
+--border:rgba(255,255,255,.08);
+--text:#fff;
+--sub:#c4b5fd;
+--pink:#ff4fa3;
+--purple:#c084fc;
+}
+
+body{
+background:var(--bg);
+color:white;
+overflow-x:hidden;
+}
+
+/* BACKGROUND */
+
+.bg{
+position:fixed;
+inset:0;
+background:
+radial-gradient(circle at top left, rgba(255,79,163,.25), transparent 35%),
+radial-gradient(circle at bottom right, rgba(192,132,252,.22), transparent 35%),
+#120811;
+z-index:-5;
+}
+
+.grain{
+position:fixed;
+inset:0;
+opacity:.06;
+background-image:url("https://grainy-gradients.vercel.app/noise.svg");
+z-index:-4;
+pointer-events:none;
+}
+
+/* GLOWS */
+
+.glow{
+position:fixed;
+width:420px;
+height:420px;
+border-radius:50%;
+filter:blur(120px);
+opacity:.35;
+z-index:-3;
+animation:float 8s infinite alternate ease-in-out;
+}
+
+.glow1{
+background:var(--pink);
+top:-120px;
+left:-100px;
+}
+
+.glow2{
+background:var(--purple);
+bottom:-120px;
+right:-100px;
+}
+
+@keyframes float{
+100%{
+transform:translateY(40px) translateX(20px);
+}
+}
+
+/* INTRO */
+
+.intro{
+position:fixed;
+inset:0;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+background:#120811;
+z-index:999;
+transition:1s;
+}
+
+.intro.hide{
+opacity:0;
+pointer-events:none;
+}
+
+.logo{
+font-size:7rem;
+font-weight:800;
+letter-spacing:-6px;
+background:linear-gradient(to right,var(--pink),var(--purple));
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.tag{
+margin-top:14px;
+font-size:1.1rem;
+color:#d8b4fe;
+}
+
+.enter-btn{
+margin-top:40px;
+padding:18px 42px;
+border:none;
+border-radius:20px;
+background:linear-gradient(to right,var(--pink),var(--purple));
+color:white;
+font-weight:700;
+font-size:1rem;
+cursor:pointer;
+transition:.3s;
+box-shadow:0 10px 40px rgba(255,79,163,.4);
+}
+
+.enter-btn:hover{
+transform:translateY(-4px) scale(1.03);
+}
+
+/* NAV */
+
+nav{
+padding:28px 7%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+position:sticky;
+top:0;
+backdrop-filter:blur(18px);
+background:rgba(18,8,17,.4);
+border-bottom:1px solid rgba(255,255,255,.05);
+z-index:50;
+}
+
+.brand{
+font-size:2rem;
+font-weight:800;
+letter-spacing:-2px;
+background:linear-gradient(to right,var(--pink),var(--purple));
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.nav-btn{
+padding:12px 22px;
+border:none;
+border-radius:16px;
+background:rgba(255,255,255,.06);
+border:1px solid rgba(255,255,255,.08);
+color:white;
+cursor:pointer;
+font-weight:600;
+}
+
+/* HERO */
+
+.hero{
+padding:60px 7%;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+align-items:center;
+min-height:88vh;
+}
+
+.hero-text h1{
+font-size:5rem;
+line-height:1;
+font-weight:800;
+}
+
+.hero-text p{
+margin-top:24px;
+font-size:1.1rem;
+line-height:1.8;
+color:#ddd6fe;
+max-width:620px;
+}
+
+.hero-buttons{
+margin-top:40px;
+display:flex;
+gap:16px;
+flex-wrap:wrap;
+}
+
+.hero-btn{
+padding:16px 28px;
+border:none;
+border-radius:18px;
+cursor:pointer;
+font-weight:700;
+transition:.3s;
+}
+
+.primary{
+background:linear-gradient(to right,var(--pink),var(--purple));
+color:white;
+box-shadow:0 10px 30px rgba(255,79,163,.35);
+}
+
+.secondary{
+background:rgba(255,255,255,.06);
+border:1px solid rgba(255,255,255,.08);
+color:white;
+}
+
+.hero-btn:hover{
+transform:translateY(-4px);
+}
+
+.hero-card{
+position:relative;
+height:620px;
+border-radius:36px;
+overflow:hidden;
+background:url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=1200&auto=format&fit=crop') center/cover;
+box-shadow:0 20px 80px rgba(0,0,0,.5);
+}
+
+.overlay{
+position:absolute;
+inset:0;
+background:linear-gradient(to top, rgba(0,0,0,.85), transparent 55%);
+display:flex;
+flex-direction:column;
+justify-content:flex-end;
+padding:40px;
+}
+
+.overlay h2{
+font-size:3rem;
+}
+
+.overlay p{
+margin-top:12px;
+color:#ddd6fe;
+line-height:1.7;
+}
+
+/* MOODS */
+
+.section{
+padding:80px 7%;
+}
+
+.section-title{
+font-size:2.5rem;
+font-weight:800;
+margin-bottom:30px;
+}
+
+.moods{
+display:flex;
+gap:16px;
+flex-wrap:wrap;
+}
+
+.mood{
+padding:14px 24px;
+border-radius:999px;
+background:rgba(255,255,255,.05);
+border:1px solid rgba(255,255,255,.08);
+cursor:pointer;
+transition:.3s;
+font-weight:600;
+}
+
+.mood:hover,
+.mood.active{
+background:linear-gradient(to right,var(--pink),var(--purple));
+transform:translateY(-3px);
+}
+
+/* MOVIES */
+
+.movies{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:28px;
+margin-top:40px;
+}
+
+.card{
+background:rgba(255,255,255,.05);
+border:1px solid rgba(255,255,255,.08);
+border-radius:28px;
+overflow:hidden;
+transition:.4s;
+position:relative;
+backdrop-filter:blur(18px);
+}
+
+.card:hover{
+transform:translateY(-10px) scale(1.02);
+box-shadow:0 20px 50px rgba(255,79,163,.2);
+}
+
+.poster{
+height:360px;
+background-size:cover;
+background-position:center;
+position:relative;
+}
+
+.poster::after{
+content:'';
+position:absolute;
+inset:0;
+background:linear-gradient(to top, rgba(0,0,0,.75), transparent 45%);
+}
+
+.play{
+position:absolute;
+bottom:18px;
+right:18px;
+width:56px;
+height:56px;
+border-radius:50%;
+background:rgba(255,255,255,.15);
+backdrop-filter:blur(12px);
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:1.2rem;
+z-index:2;
+}
+
+.info{
+padding:22px;
+}
+
+.info h3{
+font-size:1.3rem;
+margin-bottom:10px;
+}
+
+.meta{
+display:flex;
+gap:12px;
+flex-wrap:wrap;
+margin-bottom:14px;
+}
+
+.meta span{
+padding:6px 12px;
+border-radius:999px;
+background:rgba(255,255,255,.06);
+font-size:.85rem;
+color:#ddd6fe;
+}
+
+.info p{
+line-height:1.7;
+color:#ddd6fe;
+font-size:.95rem;
+}
+
+/* PICKER */
+
+.picker{
+margin-top:60px;
+padding:50px;
+border-radius:36px;
+background:rgba(255,255,255,.05);
+border:1px solid rgba(255,255,255,.08);
+text-align:center;
+backdrop-filter:blur(18px);
+}
+
+.pick-btn{
+margin-top:30px;
+padding:18px 34px;
+border:none;
+border-radius:20px;
+background:linear-gradient(to right,var(--pink),var(--purple));
+color:white;
+font-weight:700;
+font-size:1rem;
+cursor:pointer;
+transition:.3s;
+}
+
+.pick-btn:hover{
+transform:scale(1.04);
+}
+
+.random-result{
+margin-top:30px;
+font-size:2rem;
+font-weight:700;
+color:#f9a8d4;
+}
+
+/* FOOTER */
+
+footer{
+padding:60px 7%;
+text-align:center;
+color:#d8b4fe;
+}
+
+/* MOBILE */
+
+@media(max-width:1000px){
+
+.hero{
+grid-template-columns:1fr;
+}
+
+.hero-text h1{
+font-size:3.5rem;
+}
+
+.hero-card{
+height:500px;
+}
+
+}
+
+@media(max-width:600px){
+
+.logo{
+font-size:4rem;
+}
+
+.hero-text h1{
+font-size:2.7rem;
+}
+
+.overlay h2{
+font-size:2rem;
+}
+
+.section-title{
+font-size:2rem;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="bg"></div>
+<div class="grain"></div>
+
+<div class="glow glow1"></div>
+<div class="glow glow2"></div>
+
+<!-- INTRO -->
+
+<div class="intro" id="intro">
+
+<div class="logo">
+CINEVERSE
+</div>
+
+<div class="tag">
+every mood deserves a movie.
+</div>
+
+<button class="enter-btn" onclick="enterSite()">
+Enter Experience
+</button>
+
+</div>
+
+<!-- NAV -->
+
+<nav>
+
+<div class="brand">
+CINEVERSE
+</div>
+
+<button class="nav-btn">
+Watchlist ♡
+</button>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-text">
+
+<h1>
+Find Movies<br>
+For Every Mood.
+</h1>
+
+<p>
+A cinematic aesthetic movie discovery experience with immersive visuals, glowing interfaces and emotionally curated recommendations.
+</p>
+
+<div class="hero-buttons">
+
+<button class="hero-btn primary">
+Watch Trailer
+</button>
+
+<button class="hero-btn secondary">
+Add To Watchlist
+</button>
+
+</div>
+
+</div>
+
+<div class="hero-card">
+
+<div class="overlay">
+
+<h2>
+Blade Runner 2049
+</h2>
+
+<p>
+Neo-noir sci-fi masterpiece filled with neon rain, emotional storytelling and cinematic perfection.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- MOODS -->
+
+<section class="section">
+
+<h2 class="section-title">
+Choose Your Mood
+</h2>
+
+<div class="moods">
+
+<div class="mood active">late night</div>
+<div class="mood">comfort</div>
+<div class="mood">romantic</div>
+<div class="mood">chaotic</div>
+<div class="mood">mind bending</div>
+<div class="mood">girls night</div>
+<div class="mood">emotional damage</div>
+<div class="mood">fantasy escape</div>
+
+</div>
+
+<!-- MOVIES -->
+
+<div class="movies">
+
+<div class="card">
+
+<div class="poster"
+style="background-image:url('https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?q=80&w=1200&auto=format&fit=crop')">
+
+<div class="play">▶</div>
+
+</div>
+
+<div class="info">
+
+<h3>Interstellar</h3>
+
+<div class="meta">
+<span>8.7 IMDB</span>
+<span>Sci-Fi</span>
+<span>2h 49m</span>
+</div>
+
+<p>
+A breathtaking emotional journey through space, time and human connection.
+</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="poster"
+style="background-image:url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=1200&auto=format&fit=crop')">
+
+<div class="play">▶</div>
+
+</div>
+
+<div class="info">
+
+<h3>La La Land</h3>
+
+<div class="meta">
+<span>8.0 IMDB</span>
+<span>Romance</span>
+<span>2h 8m</span>
+</div>
+
+<p>
+A dreamy cinematic love story wrapped in jazz, color and heartbreak.
+</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="poster"
+style="background-image:url('https://images.unsplash.com/photo-1440404653325-ab127d49abc1?q=80&w=1200&auto=format&fit=crop')">
+
+<div class="play">▶</div>
+
+</div>
+
+<div class="info">
+
+<h3>Inception</h3>
+
+<div class="meta">
+<span>8.8 IMDB</span>
+<span>Thriller</span>
+<span>2h 28m</span>
+</div>
+
+<p>
+Mind-bending layered dream worlds with legendary visuals and soundtrack.
+</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="poster"
+style="background-image:url('https://images.unsplash.com/photo-1513106580091-1d82408b8cd6?q=80&w=1200&auto=format&fit=crop')">
+
+<div class="play">▶</div>
+
+</div>
+
+<div class="info">
+
+<h3>Barbie</h3>
+
+<div class="meta">
+<span>7.0 IMDB</span>
+<span>Fantasy</span>
+<span>1h 54m</span>
+</div>
+
+<p>
+A vibrant pink aesthetic journey packed with humor, identity and style.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- PICKER -->
+
+<div class="picker">
+
+<h2 class="section-title">
+Tonight's Pick
+</h2>
+
+<p>
+Can't decide what to watch? Let CINEVERSE choose for you.
+</p>
+
+<button class="pick-btn" onclick="pickMovie()">
+Choose My Movie
+</button>
+
+<div class="random-result" id="result">
+🎬
+</div>
+
+</div>
+
+</section>
+
+<footer>
+made for movie lovers ✦ cineverse
+</footer>
+
+<script>
+
+function enterSite(){
+document.getElementById("intro").classList.add("hide");
+}
+
+const movies=[
+"Interstellar",
+"La La Land",
+"Inception",
+"Barbie",
+"Blade Runner 2049",
+"Whiplash",
+"The Batman",
+"Her",
+"Everything Everywhere All At Once",
+"Spider-Man: Across The Spider-Verse"
+];
+
+function pickMovie(){
+
+const random=movies[Math.floor(Math.random()*movies.length)];
+
+document.getElementById("result").innerText=random;
+
+}
+
+const moods=document.querySelectorAll(".mood");
+
+moods.forEach(mood=>{
+
+mood.addEventListener("click",()=>{
+
+moods.forEach(m=>m.classList.remove("active"));
+
+mood.classList.add("active");
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
